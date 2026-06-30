@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Abertura de Demandas</title>
+  <meta name="description" content="Site acessivel para abertura de demandas de caminhada e corrida.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteudo principal</a>
+
+  <div class="page">
+    <header class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="eyebrow">Pagina unica, acessivel e responsiva</p>
+        <h1 id="hero-title">Abertura de demandas de caminhada e corrida</h1>
+        <p class="hero__text">
+          Um formulario pensado para leitores de tela, teclado, baixa visao, computador e celular.
+        </p>
+      </div>
+
+      <div class="toolbar" aria-label="Controles de visualizacao">
+        <button type="button" class="chip" id="theme-toggle" aria-pressed="false">
+          Modo escuro
+        </button>
+        <button type="button" class="chip" id="font-toggle">
+          Aumentar fonte
+        </button>
+        <button type="button" class="chip chip--ghost" id="font-reset">
+          Fonte normal
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo-principal">
+      <section class="panel" aria-labelledby="formulario-title">
+        <div class="panel__header">
+          <div>
+            <p class="section-kicker">Formulario</p>
+            <h2 id="formulario-title">Dados da demanda</h2>
+          </div>
+          <p class="panel__hint">
+            Preencha os campos abaixo para gerar o texto final.
+          </p>
+        </div>
+
+        <form id="demand-form" novalidate>
+          <div class="grid">
+            <div class="field">
+              <label for="nome-guiado">Nome do guiado</label>
+              <input id="nome-guiado" name="nomeGuiado" type="text" autocomplete="name" required aria-describedby="hint-nome erro-nome">
+              <p class="field__hint" id="hint-nome">Informe o nome completo ou como a pessoa prefere ser chamada.</p>
+              <p class="field__error" id="erro-nome" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="modalidade">Modalidade</label>
+              <select id="modalidade" name="modalidade" required aria-describedby="hint-modalidade erro-modalidade">
+                <option value="">Selecione</option>
+                <option value="Corrida">Corrida</option>
+                <option value="Caminhada">Caminhada</option>
+              </select>
+              <p class="field__hint" id="hint-modalidade">Escolha entre corrida ou caminhada.</p>
+              <p class="field__error" id="erro-modalidade" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="distancia">Distância</label>
+              <div class="field__inline">
+                <input id="distancia" name="distancia" type="number" min="0" step="0.1" inputmode="decimal" required aria-describedby="hint-distancia erro-distancia">
+                <span class="field__suffix" aria-hidden="true">km</span>
+              </div>
+              <p class="field__hint" id="hint-distancia">Use numeros e, se precisar, casas decimais.</p>
+              <p class="field__error" id="erro-distancia" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="pace">Ritmo (pace)</label>
+              <input id="pace" name="pace" type="text" inputmode="text" required aria-describedby="hint-pace erro-pace">
+              <p class="field__hint" id="hint-pace">Exemplo: 5, 5:00 ou outro formato combinado.</p>
+              <p class="field__error" id="erro-pace" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="data">Data</label>
+              <input id="data" name="data" type="date" required aria-describedby="hint-data erro-data">
+              <p class="field__hint" id="hint-data">Selecione a data da demanda.</p>
+              <p class="field__error" id="erro-data" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="local">Local</label>
+              <input id="local" name="local" type="text" autocomplete="address-level2" required aria-describedby="hint-local erro-local">
+              <p class="field__hint" id="hint-local">Informe o local exato ou uma referencia clara.</p>
+              <p class="field__error" id="erro-local" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="fixed-demand">
+            <label class="checkbox">
+              <input id="demanda-fixa" name="demandaFixa" type="checkbox" aria-controls="campos-fixos" aria-expanded="false" aria-describedby="hint-demanda-fixa">
+              <span>Esta demanda é fixa</span>
+            </label>
+            <p class="field__hint" id="hint-demanda-fixa">
+              Marque esta opção para liberar os campos de frequência e disponibilidade.
+            </p>
+          </div>
+
+          <div id="campos-fixos" class="grid grid--fixed" hidden>
+            <div class="field">
+              <label for="frequencia">Frequência</label>
+              <input id="frequencia" name="frequencia" type="text" autocomplete="off" aria-describedby="hint-frequencia erro-frequencia">
+              <p class="field__hint" id="hint-frequencia">Exemplo: Sábados, segundas e quartas.</p>
+              <p class="field__error" id="erro-frequencia" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="disponibilidade">Disponibilidade</label>
+              <input id="disponibilidade" name="disponibilidade" type="text" autocomplete="off" aria-describedby="hint-disponibilidade erro-disponibilidade">
+              <p class="field__hint" id="hint-disponibilidade">Exemplo: Manhã, tarde ou noite.</p>
+              <p class="field__error" id="erro-disponibilidade" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="button button--primary">Gerar resumo</button>
+            <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="resumo-title">
+        <div class="panel__header panel__header--stack">
+          <div>
+            <p class="section-kicker">Resumo</p>
+            <h2 id="resumo-title">Texto gerado</h2>
+          </div>
+          <p class="panel__hint">
+            Revise o texto abaixo antes de copiar ou abrir o WhatsApp.
+          </p>
+        </div>
+
+        <label class="sr-only" for="resumo-gerado">Texto gerado da demanda</label>
+        <textarea id="resumo-gerado" class="summary" rows="12" readonly
+          placeholder="Preencha os campos obrigatorios para gerar o texto."></textarea>
+
+        <div class="summary-actions" aria-label="Acoes do resumo">
+          <button type="button" class="button" id="copy-button" disabled>Copiar texto</button>
+          <button type="button" class="button button--accent" id="whatsapp-button" disabled>
+            <svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M5 12h11.17l-3.58-3.59L14 7l6 6-6 6-1.41-1.41L16.17 13H5z"></path>
+            </svg>
+            <span>Abrir WhatsApp</span>
+          </button>
+        </div>
+
+        <p class="summary-note">
+          O WhatsApp sera aberto com a mensagem pronta para envio.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer" aria-label="Informacoes do desenvolvedor">
+      <p class="footer__name">Henrique de Andrade Ferreira</p>
+      <a
+        class="footer__link"
+        href="https://www.linkedin.com/in/henrique-andrade-4148b0109/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Abrir perfil de Henrique de Andrade Ferreira no LinkedIn em uma nova aba"
+      >
+        <svg class="footer__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M19.5 3H4.5A1.5 1.5 0 0 0 3 4.5v15A1.5 1.5 0 0 0 4.5 21h15a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 19.5 3ZM8 18H5.5V9.5H8V18ZM6.75 8.4A1.45 1.45 0 1 1 6.74 5.5a1.45 1.45 0 0 1 .01 2.9ZM18.5 18H16v-4.1c0-1-.02-2.3-1.4-2.3s-1.6 1.1-1.6 2.23V18h-2.5V9.5H13v1.16h.03A2.75 2.75 0 0 1 15.5 9c2.67 0 3.16 1.76 3.16 4.05V18Z"></path>
+        </svg>
+        <span>LinkedIn</span>
+      </a>
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="noscript">
+      Este site precisa de JavaScript para gerar o resumo, copiar o texto e abrir o WhatsApp.
+    </div>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>
